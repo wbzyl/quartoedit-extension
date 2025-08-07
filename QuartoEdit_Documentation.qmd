@@ -1,0 +1,514 @@
+---
+title: "QuartoEdit: Advanced Scientific Document Validation for Positron IDE"
+subtitle: "A Comprehensive Extension for Quarto Notebook Development"
+author: "QuartoEdit Development Team"
+date: "2025-08-07"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    theme: cosmo
+    css: styles.css
+  pdf:
+    toc: true
+    number-sections: true
+    geometry: margin=1in
+bibliography: references.bib
+---
+
+## Abstract
+
+QuartoEdit is a specialized extension for Positron IDE that provides comprehensive validation and compliance checking for Quarto scientific documents. The extension integrates advanced markdown validation, LaTeX equation checking, R code analysis, and journal-specific formatting compliance for Nature, IEEE, and Science publications. This document provides complete installation instructions, feature documentation, and usage guidelines for researchers and data scientists working with Quarto notebooks in scientific publishing workflows.
+
+## Introduction
+
+Scientific publishing requires adherence to strict formatting guidelines, proper statistical practices, and clear documentation standards. Traditional text editors lack the specialized validation needed for scientific documents that combine narrative text, mathematical equations, and statistical code.
+
+QuartoEdit addresses this gap by providing:
+
+- **Real-time validation** of scientific writing practices
+- **LaTeX equation syntax checking** with scientific notation recommendations
+- **R code quality analysis** including statistical best practices
+- **Journal compliance checking** for major scientific publications
+- **Seamless Positron IDE integration** for interactive data science workflows
+
+### Target Audience
+
+This extension is designed for:
+
+- **Researchers** preparing manuscripts for scientific journals
+- **Data scientists** creating reproducible analysis documents
+- **Graduate students** learning scientific writing standards
+- **Academic institutions** standardizing publication workflows
+
+## Features Overview
+
+### Core Validation Capabilities
+
+#### Markdown Text Validation
+
+QuartoEdit analyzes scientific prose for common writing issues:
+
+**Scientific Writing Standards:**
+- Passive voice detection and recommendations for active voice
+- First-person usage warnings for formal scientific writing
+- Contraction identification (e.g., "don't" → "do not")
+- Terminology consistency checking
+
+**Citation Management:**
+- Proper citation format validation: `[@author2023]`
+- Multiple citation syntax: `[@author2023; @author2024]`
+- Missing bracket detection for malformed citations
+
+**Cross-Reference Validation:**
+- Figure reference capitalization: "Figure 1" vs "figure 1"
+- Table reference consistency: "Table 1"
+- Equation reference formatting: "Equation 1"
+
+**Example validation output:**
+```markdown
+❌ "The data was analyzed" (passive voice)
+✅ "We analyzed the data" (active voice)
+
+❌ "Results are shown in figure 1"
+✅ "Results are shown in Figure 1"
+```
+
+#### LaTeX Mathematics Validation
+
+Mathematical content undergoes comprehensive syntax checking:
+
+**Delimiter Balancing:**
+- Unmatched braces `{}`
+- Unbalanced parentheses `()`
+- Missing dollar signs for inline math
+
+**Scientific Notation:**
+- Proper scientific notation: `$1.23 \times 10^{3}$` instead of `1.23e3`
+- Unit formatting in math mode: `$5\,\text{kg}$`
+- Function notation: `$\sin(x)$` instead of `$sin(x)$`
+
+**Equation Structure:**
+- Equation numbering and labeling recommendations
+- Multi-line equation alignment checking
+- Operator spacing validation
+
+```latex
+❌ $sin(x)+cos(x)$
+✅ $\sin(x) + \cos(x)$
+
+❌ $5kg$
+✅ $5\,\text{kg}$
+```
+
+#### R Code Analysis
+
+The extension provides both static and dynamic R code validation:
+
+**Static Analysis:**
+- Syntax error detection (unmatched parentheses, brackets)
+- Style guide compliance (line length, spacing, naming conventions)
+- Assignment operator recommendations (`<-` vs `=`)
+- Variable naming conventions (snake_case, camelCase)
+
+**Statistical Best Practices:**
+- P-value reporting recommendations
+- Statistical test assumption reminders
+- Error handling suggestions for file operations
+- Missing value handling (`na.rm` parameter recommendations)
+
+**Reproducibility Checks:**
+- Random seed setting recommendations
+- Package loading best practices (`library()` vs `require()`)
+- Hardcoded path detection
+- Relative path recommendations
+
+```r
+❌ data=read.csv("/Users/john/data.csv")  # Hardcoded path
+✅ data <- read.csv(here::here("data", "data.csv"))
+
+❌ require(tidyverse)  # Use library() instead
+✅ library(tidyverse)
+```
+
+**Dynamic Analysis (Positron Integration):**
+- Real-time syntax checking via R runtime
+- Variable definition tracking
+- Code execution validation
+
+### Journal Compliance Checking
+
+QuartoEdit includes specialized validators for major scientific journals:
+
+#### Nature Journal Compliance
+
+**Title Requirements:**
+- Maximum 90 characters
+- Proper capitalization
+
+**Abstract Constraints:**
+- 100-200 word range (200 maximum)
+- Single coherent summary
+
+**Reference Standards:**
+- Numbered reference system
+- Maximum ~50 references for Articles
+
+**Structure Validation:**
+- Required sections: Introduction, Results, Discussion, Methods
+- Figure limits (≤8 figures recommended)
+
+#### IEEE Journal Compliance
+
+**Abstract Structure:**
+- Maximum 250 words
+- Required elements: Purpose, Method, Results, Conclusions
+
+**Reference Format:**
+- Numbered references [1], [2]
+- Proper citation spacing
+
+**Technical Requirements:**
+- Equation numbering for important equations
+- Keywords section requirement
+
+#### Science Journal Compliance
+
+**Strict Limits:**
+- Title: <100 characters recommended
+- Abstract: 125 words maximum, single paragraph
+- Main text: 4500 words maximum
+- References: 40 maximum
+
+**Terminology Standards:**
+- Scientific precision in language
+- Specific terminology recommendations
+
+## Installation Guide
+
+### Prerequisites
+
+Before installing QuartoEdit, ensure you have:
+
+1. **Positron IDE** (version 2025.6.0 or later)
+   - Download from: https://positron.posit.co/
+   - Install following platform-specific instructions
+
+2. **Node.js** (version 18 or greater)
+   - Download from: https://nodejs.org/
+   - Verify installation: `node --version`
+
+3. **R Environment** (version 4.2 or higher)
+   - Required for R code validation features
+   - Install from: https://www.r-project.org/
+
+### Installation Steps
+
+#### Method 1: Development Installation
+
+1. **Clone the Repository**
+   ```bash
+   git clone https://github.com/your-repo/quartoedit-extension.git
+   cd quartoedit-extension
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Compile the Extension**
+   ```bash
+   npm run compile
+   ```
+
+4. **Install in Positron**
+   - Open Positron IDE
+   - Go to Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`)
+   - Click "Install from VSIX..." or "Install from Folder..."
+   - Select the `quartoedit-extension` folder
+
+#### Method 2: Package Installation (Future Release)
+
+```bash
+# When published to extension marketplace
+# Install directly from Positron Extensions panel
+# Search for "QuartoEdit"
+```
+
+### Verification
+
+After installation, verify QuartoEdit is working:
+
+1. **Open Test Document**
+   - Create a new `.qmd` file or open `example.qmd`
+   - QuartoEdit should automatically activate
+
+2. **Check Command Palette**
+   - Press `Ctrl+Shift+P` / `Cmd+Shift+P`
+   - Search for "QuartoEdit" commands:
+     - `QuartoEdit: Validate Document`
+     - `QuartoEdit: Check Journal Compliance`
+     - `QuartoEdit: Validate R Code Chunks`
+
+3. **Verify Real-time Validation**
+   - Type in a `.qmd` file
+   - Check Problems panel (`Ctrl+Shift+M` / `Cmd+Shift+M`) for validation messages
+
+## Getting Started Guide
+
+### First-Time User Setup
+
+#### 1. Create Your First Validated Document
+
+Create a new file with `.qmd` extension:
+
+```markdown
+---
+title: "My Scientific Analysis"
+author: "Your Name"
+date: "2025-08-07"
+format: html
+---
+
+## Abstract
+
+This study examines... (QuartoEdit will validate word count)
+
+## Introduction
+
+Previous research shows [@author2023]... (Citation format will be checked)
+
+```{r analysis}
+# R code will be analyzed for best practices
+library(tidyverse)
+
+data <- read.csv("data.csv")  # Path recommendations
+summary(data)  # NA handling suggestions
+```
+
+## Results
+
+Results are shown in Figure 1... (Cross-reference validation)
+
+$$
+y = \alpha + \beta x + \epsilon
+$$
+
+The equation above... (LaTeX syntax checking)
+```
+
+#### 2. Understanding Validation Messages
+
+QuartoEdit provides three levels of feedback:
+
+**Error Messages (Red):**
+- Syntax errors that prevent document processing
+- Missing required sections for journal compliance
+- Unmatched delimiters in LaTeX
+
+**Warning Messages (Yellow):**
+- Style recommendations
+- Best practice suggestions
+- Journal guideline notifications
+
+**Information Messages (Blue):**
+- General recommendations
+- Optimization suggestions
+
+#### 3. Using Journal Compliance
+
+To check compliance with specific journals:
+
+1. Open Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`)
+2. Run `QuartoEdit: Check Journal Compliance`
+3. Select target journal (Nature, IEEE, or Science)
+4. Review compliance report in Problems panel
+
+### Workflow Integration
+
+#### Typical Writing Workflow
+
+1. **Document Setup**
+   - Create `.qmd` file with proper YAML frontmatter
+   - Run initial validation to check structure
+
+2. **Writing Phase**
+   - Write content with real-time validation feedback
+   - Address warnings and errors as they appear
+   - Use citation validation for reference management
+
+3. **Code Development**
+   - Write R code chunks with best practice guidance
+   - Leverage Positron integration for interactive development
+   - Follow reproducibility recommendations
+
+4. **Pre-submission Validation**
+   - Run complete document validation
+   - Check journal-specific compliance
+   - Address all errors and critical warnings
+
+#### Best Practices
+
+**Document Organization:**
+- Use consistent heading hierarchy
+- Include required sections for target journal
+- Maintain proper citation format throughout
+
+**Code Quality:**
+- Set random seeds for reproducible analyses
+- Use relative file paths
+- Load packages at document beginning
+- Include error handling for data operations
+
+**Mathematical Content:**
+- Label important equations
+- Use proper mathematical notation
+- Ensure balanced delimiters
+- Format units correctly in equations
+
+## Advanced Features
+
+### Positron IDE Integration
+
+QuartoEdit leverages Positron's data science capabilities:
+
+**R Runtime Integration:**
+- Execute R code for syntax validation
+- Variable scope checking
+- Package dependency verification
+- Interactive debugging support
+
+**Output Streaming:**
+- Monitor long-running analyses
+- Progress feedback for complex computations
+- Memory usage recommendations
+
+### Customization Options
+
+#### Extension Settings
+
+Access settings through Positron preferences:
+
+```json
+{
+  "quartoedit.validation.enableRealTime": true,
+  "quartoedit.journal.defaultTarget": "nature",
+  "quartoedit.markdown.checkPassiveVoice": true,
+  "quartoedit.latex.strictMode": false,
+  "quartoedit.r.enableStatisticalChecks": true
+}
+```
+
+#### Custom Validation Rules
+
+Advanced users can extend validation rules:
+
+```typescript
+// Example: Custom journal compliance rules
+const customJournal = {
+  titleMaxLength: 80,
+  abstractMaxWords: 150,
+  referenceFormat: "numbered"
+};
+```
+
+## Troubleshooting
+
+### Common Issues
+
+#### Extension Not Activating
+
+**Symptoms:** No validation messages, commands not available
+**Solutions:**
+1. Verify `.qmd` file extension
+2. Check Positron version compatibility (≥2025.6.0)
+3. Restart Positron IDE
+4. Reinstall extension
+
+#### R Code Validation Not Working
+
+**Symptoms:** R code issues not detected
+**Solutions:**
+1. Ensure R runtime is available in Positron
+2. Check R version compatibility (≥4.2)
+3. Verify Positron API connection
+4. Restart R session
+
+#### Performance Issues
+
+**Symptoms:** Slow validation, high CPU usage
+**Solutions:**
+1. Disable real-time validation for large documents
+2. Reduce validation scope in settings
+3. Close unnecessary Positron panels
+4. Update to latest extension version
+
+### Getting Help
+
+**Documentation:**
+- Extension README: `quartoedit-extension/README.md`
+- API documentation: Available in source code comments
+
+**Community Support:**
+- GitHub Issues: Report bugs and feature requests
+- Positron Community: General IDE support
+- Quarto Documentation: https://quarto.org/docs/
+
+**Development:**
+- Source Code: Available on GitHub
+- Contributing Guidelines: See `CONTRIBUTING.md`
+- Development Setup: Follow installation guide
+
+## Future Development
+
+### Planned Features
+
+**Enhanced Validation:**
+- Additional journal compliance rules
+- Custom style guide support
+- Multi-language code support (Python, Julia)
+- Advanced statistical practice checking
+
+**User Experience:**
+- Auto-fix suggestions for common issues
+- Batch validation for multiple documents
+- Template generation for journal formats
+- Integration with reference managers
+
+**Collaboration Features:**
+- Team style guide enforcement
+- Commenting and review workflows
+- Version control integration
+- Collaborative editing support
+
+### Contributing
+
+QuartoEdit is open-source and welcomes contributions:
+
+**Areas for Contribution:**
+- New journal compliance rules
+- Additional validation checks
+- Performance improvements
+- Documentation enhancements
+- Bug fixes and testing
+
+**Development Process:**
+1. Fork the repository
+2. Create feature branch
+3. Implement changes with tests
+4. Submit pull request
+5. Code review and merge
+
+## Conclusion
+
+QuartoEdit represents a significant advancement in scientific document preparation, bringing automated validation and compliance checking to the Quarto ecosystem. By integrating with Positron IDE's powerful data science capabilities, it provides a comprehensive solution for researchers, data scientists, and students working on scientific publications.
+
+The extension's combination of real-time validation, journal-specific compliance checking, and statistical best practice recommendations creates a robust environment for producing high-quality scientific documents. As the scientific community increasingly adopts reproducible research practices, tools like QuartoEdit become essential for maintaining quality and consistency in scientific publishing.
+
+We encourage users to explore the extension's capabilities, provide feedback, and contribute to its continued development. Together, we can build better tools for scientific communication and reproducible research.
+
+## References
+
+*Note: This is a documentation example. In practice, you would include actual references to relevant literature on scientific writing, reproducible research, and document validation tools.*
